@@ -1,0 +1,25 @@
+{
+    "name": "Celebration Extension",
+    "description": "Right click to celebrate!",
+    "version": "1.0",
+    "manifest_version": 3,
+    "permissions": [
+        "contextMenus",
+        "notifications"
+    ],
+    "background": {
+        "service_worker": "celebBGScript.js"
+    },
+    "content_scripts": [
+        {
+            "js": ["celebContentScript.js"],
+            "matches": ["<all_urls>"]
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["images/*.png", "images/*.PNG", "audio/*.mp3"],
+            "matches": ["<all_urls>"]
+        }
+    ]
+}
